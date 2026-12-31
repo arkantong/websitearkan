@@ -28,7 +28,7 @@ Website **Arkan Directory** sudah dikonfigurasi penuh untuk berjalan di **Cloudf
    npx wrangler secret put ADMIN_PASSWORD
    npx wrangler secret put PASSWORD_PEPPER
    ```
-   *(Jika tidak di-set, login awal memakai default `admin` / `arkan2026` — segera ubah lewat tab **Akun** di `/admin`.)*
+   *(Wajib di-set sebelum login pertama — tidak ada password default bawaan di repository publik.)*
 
 5. **Build & deploy**:
    ```bash

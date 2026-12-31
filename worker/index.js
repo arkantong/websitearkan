@@ -266,16 +266,18 @@ async function initializeDatabase(env) {
     `),
   ]);
 
-  // Seed initial admin user only if table is empty
+  // Seed initial admin user only if table is empty and secret credentials are provided
   const adminCount = await db.prepare('SELECT COUNT(*) AS count FROM admin_users').first();
   if (!adminCount || Number(adminCount.count) === 0) {
     const username = String(env.ADMIN_USERNAME || 'admin').trim();
-    const password = String(env.ADMIN_PASSWORD || 'arkan2026');
-    const passwordHash = await hashPassword(password, env.PASSWORD_PEPPER || '');
-    await db
-      .prepare('INSERT OR IGNORE INTO admin_users (username, password_hash, updated_at) VALUES (?, ?, ?)')
-      .bind(username, passwordHash, Date.now())
-      .run();
+    const password = String(env.ADMIN_PASSWORD || '');
+    if (username && password) {
+      const passwordHash = await hashPassword(password, env.PASSWORD_PEPPER || '');
+      await db
+        .prepare('INSERT OR IGNORE INTO admin_users (username, password_hash, updated_at) VALUES (?, ?, ?)')
+        .bind(username, passwordHash, Date.now())
+        .run();
+    }
   }
 
   // Seed initial profile/categories/links only if profile row doesn't exist
@@ -513,6 +515,24 @@ async function handleApi(request, env) {
 
     if (!username || !password) {
       return jsonResponse({ error: 'Username dan password wajib diisi.' }, 400);
+    }
+
+    const adminCount = await db.prepare('SELECT COUNT(*) AS count FROM admin_users').first();
+    if (!adminCount || Number(adminCount.count) === 0) {
+      const secretUser = String(env.ADMIN_USERNAME || 'admin').trim();
+      const secretPass = String(env.ADMIN_PASSWORD || '');
+      if (secretUser && secretPass) {
+        const passwordHash = await hashPassword(secretPass, env.PASSWORD_PEPPER || '');
+        await db
+          .prepare('INSERT OR IGNORE INTO admin_users (username, password_hash, updated_at) VALUES (?, ?, ?)')
+          .bind(secretUser, passwordHash, Date.now())
+          .run();
+      } else {
+        return jsonResponse(
+          { error: 'Kredensial admin belum diatur. Tambahkan secret ADMIN_USERNAME dan ADMIN_PASSWORD di Cloudflare.' },
+          503
+        );
+      }
     }
 
     const adminRow = await db

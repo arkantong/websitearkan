@@ -158,6 +158,11 @@ app.post('/api/auth/login', (req, res) => {
   }
 
   const store = loadStore();
+  if (!store.admin?.username || !store.admin?.passwordHash) {
+    return res
+      .status(503)
+      .json({ error: 'Kredensial admin belum diatur. Set ADMIN_USERNAME dan ADMIN_PASSWORD di environment atau .env.' });
+  }
   const userMatches = username.toLowerCase() === String(store.admin.username).toLowerCase();
   const passMatches = verifyPassword(password, store.admin.passwordHash);
 

@@ -74,16 +74,22 @@ export function isValidUrl(raw) {
 }
 
 function createInitialStore() {
-  const adminUsername = (process.env.ADMIN_USERNAME || 'admin').trim();
-  const adminPassword = process.env.ADMIN_PASSWORD || 'arkan2026';
+  const adminUsername = (process.env.ADMIN_USERNAME || '').trim();
+  const adminPassword = process.env.ADMIN_PASSWORD || '';
 
   return {
     version: 1,
-    admin: {
-      username: adminUsername,
-      passwordHash: hashPassword(adminPassword),
-      updatedAt: Date.now(),
-    },
+    admin: adminUsername && adminPassword
+      ? {
+          username: adminUsername,
+          passwordHash: hashPassword(adminPassword),
+          updatedAt: Date.now(),
+        }
+      : {
+          username: '',
+          passwordHash: '',
+          updatedAt: Date.now(),
+        },
     profile: structuredClone(DEFAULT_PROFILE),
     categories: structuredClone(DEFAULT_CATEGORIES),
     links: structuredClone(DEFAULT_LINKS),

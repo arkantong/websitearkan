@@ -54,7 +54,7 @@ export function AdminPage({
   const [user, setUser] = useState(null);
 
   // Login form state
-  const [loginUsername, setLoginUsername] = useState('admin');
+  const [loginUsername, setLoginUsername] = useState('');
   const [loginPassword, setLoginPassword] = useState('');
   const [loginError, setLoginError] = useState('');
   const [loginBusy, setLoginBusy] = useState(false);
@@ -457,9 +457,11 @@ export function AdminPage({
                 id="admin-username"
                 type="text"
                 className="input"
+                placeholder="Masukkan username admin"
                 value={loginUsername}
                 onChange={(e) => setLoginUsername(e.target.value)}
                 autoComplete="username"
+                autoFocus
                 required
               />
             </div>
@@ -474,7 +476,6 @@ export function AdminPage({
                 value={loginPassword}
                 onChange={(e) => setLoginPassword(e.target.value)}
                 autoComplete="current-password"
-                autoFocus
                 required
               />
             </div>
@@ -490,9 +491,9 @@ export function AdminPage({
           </form>
 
           <p className="admin-login-hint">
-            Kredensial default awal: <code>admin</code> / <code>arkan2026</code>
+            Kredensial dikelola lewat environment secrets server.
             <br />
-            Segera ubah password di tab <strong>Akun</strong> setelah masuk.
+            Ubah username/password kapan saja di tab <strong>Akun</strong>.
           </p>
         </div>
       </div>
