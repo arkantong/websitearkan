@@ -1,14 +1,10 @@
 import { ArrowUp, ArrowUpRight, Lock } from 'lucide-react';
 
 const TICKER_ITEMS = [
-  'Dikurasi rapi',
-  'Cepat dicari',
-  'Light & Dark mode',
-  'Read-only publik',
-  'Admin Backend',
-  'Typewolf Pairing',
-  'Navbar Dropdown',
-  'PrettySites Cards',
+  'Tools Directory',
+  'Game Directory',
+  'GitHub Directory',
+  'Inspiration Directory',
 ];
 
 export function AnimatedFooter({
@@ -141,7 +137,7 @@ export function AnimatedFooter({
       {/* Marquee strip */}
       <div className="footer-ticker" aria-hidden="true">
         <div className="ticker-track">
-          {[...TICKER_ITEMS, ...TICKER_ITEMS].map((item, i) => (
+          {Array(6).fill(TICKER_ITEMS).flat().map((item, i) => (
             <span key={`${item}-${i}`}>
               {item} <span style={{ color: '#5eead4', marginLeft: 36 }}>✦</span>
             </span>

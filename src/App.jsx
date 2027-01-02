@@ -20,7 +20,7 @@ import { CtaBand } from './components/CtaBand';
 import { AnimatedFooter } from './components/AnimatedFooter';
 import { AdminPage } from './components/AdminPage';
 
-const THEME_KEY = 'arkan_directory_theme_v1';
+const THEME_KEY = 'arkan_directory_theme_v2';
 const VIEW_KEY = 'arkan_directory_view_v1';
 
 function loadTheme() {
@@ -30,7 +30,7 @@ function loadTheme() {
   } catch {
     // ignore
   }
-  return 'light';
+  return 'dark';
 }
 
 function loadView() {
@@ -100,7 +100,7 @@ export default function App() {
     document.documentElement.setAttribute('data-theme', theme);
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', theme === 'dark' ? '#0f1011' : '#f6f4ef');
+      metaTheme.setAttribute('content', theme === 'dark' ? '#002b42' : '#f6f4ef');
     }
     try {
       localStorage.setItem(THEME_KEY, theme);
@@ -585,25 +585,21 @@ export default function App() {
         </div>
       )}
 
-      {/* Main Public Content */}
-      <main id="top" className="container main-content">
-        <section className="hero" aria-label="Profil direktori">
-          <div>
-            <div className="hero-eyebrow">
-              <span>{profile.handle || '@arkantong'}</span>
-              <span>·</span>
-              <span>{links.length} link</span>
-              <span>·</span>
-              <span>{categories.length} kategori</span>
-            </div>
-            <h1 className="hero-title">
-              Curated <em>directory</em> & personal links.
-            </h1>
-          </div>
-
-          <div className="hero-side">
-            {profile.bio && <p className="hero-bio">{profile.bio}</p>}
-
+      <section className="velorah-hero" aria-label="Profil direktori">
+        <video
+          className="velorah-video"
+          autoPlay
+          loop
+          muted
+          playsInline
+          aria-hidden="true"
+          src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260314_131748_f2ca2a28-fed7-44c8-b9a9-bd9acdd5ec31.mp4"
+        />
+        <div className="velorah-content">
+          <h1>
+            Temukan <em>alat, game, dan inspirasi</em> dalam satu tempat.
+          </h1>
+          {profile.bio && <p>{profile.bio}</p>}
             {Array.isArray(profile.socials) && profile.socials.length > 0 && (
               <div className="hero-socials">
                 {profile.socials.map((soc) => (
@@ -620,8 +616,13 @@ export default function App() {
                 ))}
               </div>
             )}
-          </div>
-        </section>
+          <a href="#direktori" className="liquid-glass">Mulai Jelajahi</a>
+        </div>
+      </section>
+
+      {/* Main Public Content */}
+      <main id="top" className="container main-content">
+        <div id="direktori" />
 
         {dirError && (
           <div className="admin-error-box" style={{ marginBottom: 24 }} role="alert">

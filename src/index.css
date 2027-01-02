@@ -11,7 +11,7 @@
 :root {
   /* Typography Pairing (Typewolf-inspired) */
   --font-serif: 'Instrument Serif', Georgia, Cambria, 'Times New Roman', serif;
-  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
 
   /* Radii */
@@ -1372,7 +1372,7 @@ img {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--text-on-footer-muted);
-  animation: marqueeScroll 28s linear infinite;
+  animation: marqueeScroll 40s linear infinite;
 }
 
 .footer-ticker:hover .ticker-track {
@@ -2286,4 +2286,76 @@ img {
     padding-top: 8px;
     border-top: 1px solid var(--border-subtle);
   }
+}
+
+/* ---------- Velorah style ---------- */
+[data-theme='dark'] {
+  --bg-canvas: hsl(201 100% 13%);
+  --bg-surface: hsl(201 70% 16%);
+  --bg-surface-hover: hsl(201 65% 19%);
+  --bg-subtle: hsl(201 55% 21%);
+  --bg-subtle-hover: hsl(201 50% 26%);
+  --bg-topbar: hsl(201 100% 10% / 0.45);
+  --bg-cta: hsl(201 100% 9%);
+  --bg-footer: hsl(201 100% 7%);
+  --border-on-footer: hsl(201 50% 18%);
+  --border-subtle: hsl(201 45% 23%);
+  --border-strong: hsl(201 35% 34%);
+  --border-focus: #fff;
+  --text-primary: #fff;
+  --text-secondary: #c3cbd1;
+  --text-muted: #93a4b0;
+}
+.velorah-hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  margin-top: calc(-1 * var(--topbar-height));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: hsl(201 100% 13%);
+  color: #fff;
+  text-align: center;
+}
+.velorah-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.velorah-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  padding: calc(var(--topbar-height) + 48px) 24px 96px;
+}
+.velorah-content h1 {
+  margin: 0;
+  max-width: 16ch;
+  font: 400 clamp(3rem, 8vw, 6rem) / 0.95 var(--font-serif);
+  letter-spacing: -0.025em;
+}
+.velorah-content h1 em { font-style: normal; color: #b4bcc4; }
+.velorah-content p { margin: 0; max-width: 42rem; color: #d0d5da; line-height: 1.65; }
+.velorah-content .hero-socials { justify-content: center; }
+.velorah-content .social-pill { background: transparent; color: #fff; }
+.liquid-glass {
+  padding: 20px 56px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  color: #fff;
+  transition: transform var(--transition-fast);
+}
+.liquid-glass:hover { transform: scale(1.03); }
+#direktori { scroll-margin-top: var(--topbar-height); }
+@media (prefers-reduced-motion: reduce) {
+  .velorah-video { display: none; }
 }
