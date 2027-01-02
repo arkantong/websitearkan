@@ -14,6 +14,7 @@ export function LinkModal({
   const [url, setUrl] = useState('');
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
+  const [shortDescription, setShortDescription] = useState('');
   const [categoryId, setCategoryId] = useState('');
   const [tagsText, setTagsText] = useState('');
   const [pinned, setPinned] = useState(false);
@@ -28,6 +29,7 @@ export function LinkModal({
       setUrl(editingLink.url || '');
       setTitle(editingLink.title || '');
       setDescription(editingLink.description || '');
+      setShortDescription(editingLink.shortDescription || '');
       setCategoryId(editingLink.categoryId || categories[0]?.id || '');
       setTagsText(Array.isArray(editingLink.tags) ? editingLink.tags.join(', ') : '');
       setPinned(Boolean(editingLink.pinned));
@@ -35,6 +37,7 @@ export function LinkModal({
       setUrl('');
       setTitle('');
       setDescription('');
+      setShortDescription('');
       setCategoryId(defaultCategoryId || categories[0]?.id || '');
       setTagsText('');
       setPinned(false);
@@ -91,6 +94,7 @@ export function LinkModal({
         url,
         title,
         description,
+        shortDescription,
         categoryId: categoryId || categories[0]?.id,
         tags,
         pinned,
@@ -161,6 +165,17 @@ export function LinkModal({
                   if (error) setError('');
                 }}
                 required
+              />
+            </div>
+
+            <div className="field">
+              <label htmlFor="link-short" className="field-label">Short description (shown under the title)</label>
+              <input
+                id="link-short"
+                className="input"
+                maxLength={120}
+                value={shortDescription}
+                onChange={(e) => setShortDescription(e.target.value)}
               />
             </div>
 

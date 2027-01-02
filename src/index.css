@@ -2359,3 +2359,39 @@ img {
 @media (prefers-reduced-motion: reduce) {
   .velorah-video { display: none; }
 }
+
+/* ---------- Link detail (Comet Card) ---------- */
+.link-card-body { cursor: pointer; }
+.detail-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.7);
+}
+.comet-wrap { perspective: 1200px; width: min(420px, 100%); }
+.comet-card {
+  position: relative;
+  border-radius: 16px;
+  background: #1f2121;
+  color: #fff;
+  box-shadow: rgba(0, 0, 0, 0.26) 0 83px 83px, rgba(0, 0, 0, 0.29) 0 21px 46px;
+}
+.comet-glare {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  border-radius: 16px;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  opacity: 0.6;
+}
+.detail-body { display: flex; flex-direction: column; gap: 14px; padding: 24px; max-height: 80vh; }
+.detail-body h3 { margin: 0; font: 400 1.9rem / 1.15 var(--font-serif); }
+.detail-body p { margin: 0; overflow-y: auto; white-space: pre-line; line-height: 1.65; color: #d0d5da; }
+.detail-meta { font-size: 0.8rem; color: #9ba0a8; }
+.detail-close { align-self: flex-end; background: none; border: 0; color: #9ba0a8; cursor: pointer; }
+.detail-body a { padding: 12px; border-radius: 999px; background: #fff; color: #111; text-align: center; }

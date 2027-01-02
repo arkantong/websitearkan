@@ -722,7 +722,7 @@ export default function App() {
                   <h2 id="pinned-heading" className="section-title">
                     Featured
                   </h2>
-                  <span className="section-count">{pinnedLinks.length} terpilih</span>
+                  <span className="section-count">{pinnedLinks.length} selected</span>
                 </div>
                 <div className={listClass}>
                   {pinnedLinks.map((link) => (
@@ -750,7 +750,7 @@ export default function App() {
                       ? 'Search Results'
                       : categoryMap[activeCategory] || 'Koleksi'}
                   </h2>
-                  <span className="section-count">{regularLinks.length} item</span>
+                  <span className="section-count">{regularLinks.length} items</span>
                 </div>
                 <div className={listClass}>
                   {regularLinks.map((link) => (

@@ -1,3 +1,4 @@
+import { LinkDetail } from './LinkDetail';
 import { useState } from 'react';
 import { ArrowUpRight, Check, Copy, Pin } from 'lucide-react';
 import { getDisplayDomain, getFaviconUrl } from '../utils/url';
@@ -11,6 +12,7 @@ function getTintIndex(str = '') {
 }
 
 export function LinkCard({ link, categoryName, onOpen, onCopy }) {
+  const [detail, setDetail] = useState(false);
   const [imgFailed, setImgFailed] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -87,14 +89,20 @@ export function LinkCard({ link, categoryName, onOpen, onCopy }) {
           )}
         </div>
 
-        <div className="link-card-body">
+        <div
+          className="link-card-body"
+          role="button"
+          tabIndex={0}
+          onClick={() => setDetail(true)}
+          onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), setDetail(true))}
+        >
           <h3 className="link-title">{link.title}</h3>
           <div className="link-domain">
             <span>{displayDomain}</span>
             <ArrowUpRight size={12} style={{ opacity: 0.6, flexShrink: 0 }} />
           </div>
-          {link.description && (
-            <p className="link-description">{link.description}</p>
+          {(link.shortDescription || link.description) && (
+            <p className="link-description">{link.shortDescription || link.description}</p>
           )}
         </div>
       </a>
@@ -130,6 +138,9 @@ export function LinkCard({ link, categoryName, onOpen, onCopy }) {
           <ArrowUpRight size={13} />
         </a>
       </div>
+      {detail && (
+        <LinkDetail link={link} categoryName={categoryName} onOpen={onOpen} onClose={() => setDetail(false)} />
+      )}
     </article>
   );
 }

@@ -221,6 +221,7 @@ app.post('/api/admin/links', requireAuth, (req, res) => {
   const title = String(req.body?.title || '').trim();
   const rawUrl = String(req.body?.url || '').trim();
   const description = String(req.body?.description || '').trim();
+  const shortDescription = String(req.body?.shortDescription || '').trim();
   const pinned = Boolean(req.body?.pinned);
   const tags = Array.isArray(req.body?.tags)
     ? req.body.tags.map((t) => String(t).trim()).filter(Boolean)
@@ -244,6 +245,7 @@ app.post('/api/admin/links', requireAuth, (req, res) => {
     title,
     url: normalizeUrl(rawUrl),
     description,
+    shortDescription,
     categoryId,
     tags,
     pinned,
@@ -266,6 +268,7 @@ app.put('/api/admin/links/:id', requireAuth, (req, res) => {
   const title = String(req.body?.title || '').trim();
   const rawUrl = String(req.body?.url || '').trim();
   const description = String(req.body?.description || '').trim();
+  const shortDescription = String(req.body?.shortDescription || '').trim();
   const pinned = Boolean(req.body?.pinned);
   const tags = Array.isArray(req.body?.tags)
     ? req.body.tags.map((t) => String(t).trim()).filter(Boolean)
@@ -288,6 +291,7 @@ app.put('/api/admin/links/:id', requireAuth, (req, res) => {
     title,
     url: normalizeUrl(rawUrl),
     description,
+    shortDescription,
     categoryId,
     tags,
     pinned,
@@ -460,6 +464,7 @@ app.post('/api/admin/import', requireAuth, (req, res) => {
           title: String(l.title).trim(),
           url: normalizeUrl(l.url),
           description: l.description ? String(l.description).trim() : '',
+          shortDescription: String(l.shortDescription || '').trim(),
           categoryId: nextCategories.some((c) => c.id === l.categoryId)
             ? l.categoryId
             : nextCategories[0].id,

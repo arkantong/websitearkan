@@ -266,6 +266,13 @@ async function initializeDatabase(env) {
     `),
   ]);
 
+  // Add the column to databases created before it existed
+  try {
+    await db.prepare("ALTER TABLE links ADD COLUMN short_description TEXT NOT NULL DEFAULT ''").run();
+  } catch (err) {
+    if (!String(err).includes('duplicate column')) throw err;
+  }
+
   // Seed initial admin user only if table is empty and secret credentials are provided
   const adminCount = await db.prepare('SELECT COUNT(*) AS count FROM admin_users').first();
   if (!adminCount || Number(adminCount.count) === 0) {
@@ -356,7 +363,7 @@ async function getPublicDirectory(db) {
     db.prepare('SELECT id, name FROM categories ORDER BY sort_order ASC, rowid ASC').all(),
     db
       .prepare(
-        `SELECT id, title, url, description, category_id, tags_json, pinned, clicks, created_at
+        `SELECT id, title, url, description, short_description, category_id, tags_json, pinned, clicks, created_at
          FROM links
          ORDER BY sort_order ASC, created_at DESC`
       )
@@ -384,6 +391,7 @@ async function getPublicDirectory(db) {
     title: row.title,
     url: row.url,
     description: row.description,
+    shortDescription: row.short_description,
     categoryId: row.category_id,
     tags: safeJsonParse(row.tags_json, []),
     pinned: Boolean(row.pinned),
@@ -637,6 +645,7 @@ async function handleApi(request, env) {
     const title = String(body?.title || '').trim();
     const rawUrl = String(body?.url || '').trim();
     const description = String(body?.description || '').trim();
+    const shortDescription = String(body?.shortDescription || '').trim();
     const pinned = body?.pinned ? 1 : 0;
     const tags = Array.isArray(body?.tags)
       ? body.tags.map((t) => String(t).trim()).filter(Boolean)
@@ -666,6 +675,7 @@ async function handleApi(request, env) {
       title,
       url: normalizeUrl(rawUrl),
       description,
+      shortDescription,
       categoryId,
       tags,
       pinned: Boolean(pinned),
@@ -690,6 +700,7 @@ async function handleApi(request, env) {
         newLink.createdAt
       )
       .run();
+    await db.prepare('UPDATE links SET short_description = ? WHERE id = ?').bind(shortDescription, newLink.id).run();
 
     const directory = await getPublicDirectory(db);
     return jsonResponse({ link: newLink, directory }, 201);
@@ -709,6 +720,7 @@ async function handleApi(request, env) {
       const title = String(body?.title || '').trim();
       const rawUrl = String(body?.url || '').trim();
       const description = String(body?.description || '').trim();
+    const shortDescription = String(body?.shortDescription || '').trim();
       const pinned = body?.pinned ? 1 : 0;
       const tags = Array.isArray(body?.tags)
         ? body.tags.map((t) => String(t).trim()).filter(Boolean)
@@ -731,6 +743,7 @@ async function handleApi(request, env) {
         )
         .bind(title, normalizeUrl(rawUrl), description, categoryId, JSON.stringify(tags), pinned, id)
         .run();
+      await db.prepare('UPDATE links SET short_description = ? WHERE id = ?').bind(shortDescription, id).run();
 
       const directory = await getPublicDirectory(db);
       const updated = directory.links.find((l) => l.id === id);
@@ -939,6 +952,7 @@ async function handleApi(request, env) {
             title: String(l.title).trim(),
             url: normalizeUrl(l.url),
             description: l.description ? String(l.description).trim() : '',
+            shortDescription: String(l.shortDescription || '').trim(),
             categoryId: nextCategories.some((c) => c.id === l.categoryId)
               ? l.categoryId
               : nextCategories[0].id,
@@ -1022,6 +1036,11 @@ async function handleApi(request, env) {
       );
     });
 
+    for (const link of nextLinks) {
+      stmts.push(
+        db.prepare('UPDATE links SET short_description = ? WHERE id = ?').bind(link.shortDescription, link.id)
+      );
+    }
     await db.batch(stmts);
     const directory = await getPublicDirectory(db);
     return jsonResponse({ directory });
