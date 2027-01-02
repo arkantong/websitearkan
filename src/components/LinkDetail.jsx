@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
+import { PreviewImage } from './PreviewImage';
 import { motion, useMotionValue, useSpring, useTransform, useMotionTemplate, useReducedMotion } from 'motion/react';
 
 // Comet Card by Aceternity UI, ported from TypeScript + Tailwind to JSX + CSS
@@ -61,9 +62,13 @@ export function LinkDetail({ link, categoryName, onOpen, onClose }) {
           <button type="button" className="detail-close" onClick={onClose} autoFocus>
             Close
           </button>
+          <PreviewImage link={link} className="detail-image" />
           <span className="detail-meta">{categoryName}</span>
           <h3>{link.title}</h3>
-          <p>{link.description || link.shortDescription || 'No description yet.'}</p>
+          <span className="detail-meta">{link.url}</span>
+          {link.shortDescription && <p>{link.shortDescription}</p>}
+          {link.description && <p className="detail-long">{link.description}</p>}
+          {link.tags?.length > 0 && <span className="detail-meta">Tags: {link.tags.join(', ')}</span>}
           <a href={link.url} target="_blank" rel="noopener noreferrer" onClick={() => onOpen(link.id)}>
             Visit site
           </a>

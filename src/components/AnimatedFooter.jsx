@@ -48,18 +48,6 @@ export function AnimatedFooter({
           <div>
             <h3 className="footer-col-title">Categories</h3>
             <ul className="footer-col-list">
-              <li>
-                <button
-                  type="button"
-                  className="footer-link"
-                  onClick={() => {
-                    onSelectCategory('all');
-                    scrollToTop();
-                  }}
-                >
-                  All Links
-                </button>
-              </li>
               {categories.slice(0, 5).map((cat) => (
                 <li key={cat.id}>
                   <button

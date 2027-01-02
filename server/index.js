@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
+import { findOgImage } from './ogImage.js';
 import {
   SESSION_TTL_MS,
   createSession,
@@ -118,6 +119,13 @@ app.get('/api/health', (_req, res) => {
 app.get('/api/directory', (_req, res) => {
   const store = loadStore();
   res.json(getPublicDirectory(store));
+});
+
+app.get('/api/links/:id/image', async (req, res) => {
+  const link = loadStore().links.find((l) => l.id === req.params.id);
+  const image = link && (await findOgImage(link.url));
+  if (!image) return res.status(404).end();
+  res.set('Cache-Control', 'public, max-age=3600').redirect(image);
 });
 
 app.post('/api/links/:id/click', (req, res) => {

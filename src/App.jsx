@@ -1,3 +1,4 @@
+import { CategoryCarousel } from './components/ui/category-carousel';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowUpRight,
@@ -58,7 +59,7 @@ export default function App() {
   const [dirError, setDirError] = useState('');
 
   // Public filter/search state
-  const [activeCategory, setActiveCategory] = useState('all');
+  const [activeCategory, setActiveCategory] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState('manual');
 
@@ -194,11 +195,11 @@ export default function App() {
   // Ensure active category stays valid if admin deleted a category
   useEffect(() => {
     if (
-      activeCategory !== 'all' &&
+      activeCategory !== '' &&
       activeCategory !== 'pinned' &&
       !categories.some((c) => c.id === activeCategory)
     ) {
-      setActiveCategory('all');
+      setActiveCategory('');
     }
   }, [categories, activeCategory]);
 
@@ -216,7 +217,7 @@ export default function App() {
     let result = links.filter((link) => {
       if (activeCategory === 'pinned' && !link.pinned) return false;
       if (
-        activeCategory !== 'all' &&
+        activeCategory !== '' &&
         activeCategory !== 'pinned' &&
         link.categoryId !== activeCategory
       ) {
@@ -246,7 +247,7 @@ export default function App() {
   }, [links, activeCategory, searchQuery, sortBy, categoryMap]);
 
   const showPinnedSection =
-    activeCategory === 'all' && !searchQuery.trim() && sortBy === 'manual';
+    false;
 
   const pinnedLinks = useMemo(
     () => (showPinnedSection ? filteredLinks.filter((l) => l.pinned) : []),
@@ -347,17 +348,6 @@ export default function App() {
                   <div className="dropdown-panel" role="menu">
                     <div className="dropdown-label">Browse collections</div>
                     <div className="dropdown-grid">
-                      <button
-                        type="button"
-                        className={`dropdown-item ${activeCategory === 'all' ? 'active' : ''}`}
-                        onClick={() => {
-                          setActiveCategory('all');
-                          setOpenDropdown(null);
-                        }}
-                      >
-                        <span>All Links</span>
-                        <span className="dropdown-count">{links.length}</span>
-                      </button>
                       <button
                         type="button"
                         className={`dropdown-item ${activeCategory === 'pinned' ? 'active' : ''}`}
@@ -530,17 +520,6 @@ export default function App() {
               <div className="dropdown-label">Categories</div>
               <button
                 type="button"
-                className={`dropdown-item ${activeCategory === 'all' ? 'active' : ''}`}
-                onClick={() => {
-                  setActiveCategory('all');
-                  setMobileMenuOpen(false);
-                }}
-              >
-                <span>All Links</span>
-                <span className="dropdown-count">{links.length}</span>
-              </button>
-              <button
-                type="button"
                 className={`dropdown-item ${activeCategory === 'pinned' ? 'active' : ''}`}
                 onClick={() => {
                   setActiveCategory('pinned');
@@ -630,46 +609,23 @@ export default function App() {
           </div>
         )}
 
+        <CategoryCarousel
+          groups={[
+            { id: 'pinned', name: 'Featured', count: links.filter((l) => l.pinned).length },
+            ...categories.map((c) => ({
+              id: c.id,
+              name: c.name,
+              count: links.filter((l) => l.categoryId === c.id).length,
+            })),
+          ]}
+          active={activeCategory}
+          onSelect={setActiveCategory}
+        />
+
+        {(activeCategory || searchQuery.trim()) && (
+        <>
         {/* Filter Bar */}
         <nav className="filter-bar" aria-label="Category filter">
-          <div className="category-pills">
-            <button
-              type="button"
-              id="cat-pill-all"
-              className={`pill ${activeCategory === 'all' ? 'active' : ''}`}
-              onClick={() => setActiveCategory('all')}
-            >
-              <span>All</span>
-              <span className="pill-count">{links.length}</span>
-            </button>
-
-            <button
-              type="button"
-              id="cat-pill-pinned"
-              className={`pill ${activeCategory === 'pinned' ? 'active' : ''}`}
-              onClick={() => setActiveCategory('pinned')}
-            >
-              <Pin size={12} />
-              <span>Featured</span>
-              <span className="pill-count">{pinnedCount}</span>
-            </button>
-
-            {categories.map((cat) => (
-              <button
-                key={cat.id}
-                type="button"
-                id={`cat-pill-${cat.id}`}
-                className={`pill ${activeCategory === cat.id ? 'active' : ''}`}
-                onClick={() => setActiveCategory(cat.id)}
-              >
-                <span>{cat.name}</span>
-                <span className="pill-count">
-                  {links.filter((l) => l.categoryId === cat.id).length}
-                </span>
-              </button>
-            ))}
-          </div>
-
           <select
             id="sort-select"
             className="sort-select"
@@ -746,7 +702,7 @@ export default function App() {
                       ? 'All Links'
                       : activeCategory === 'pinned'
                       ? 'Featured'
-                      : activeCategory === 'all'
+                      : activeCategory === ''
                       ? 'Search Results'
                       : categoryMap[activeCategory] || 'Koleksi'}
                   </h2>
@@ -766,6 +722,9 @@ export default function App() {
               </section>
             )}
           </>
+        )}
+
+        </>
         )}
 
         {/* Public Read-Only CTA Band */}

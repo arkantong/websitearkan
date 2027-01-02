@@ -1,3 +1,4 @@
+import { findOgImage } from '../server/ogImage.js';
 import {
   DEFAULT_CATEGORIES,
   DEFAULT_LINKS,
@@ -486,6 +487,17 @@ async function handleApi(request, env) {
   if (method === 'GET' && pathname === '/api/directory') {
     const directory = await getPublicDirectory(db);
     return jsonResponse(directory);
+  }
+
+  const imageMatch = pathname.match(/^\/api\/links\/([^/]+)\/image$/);
+  if (method === 'GET' && imageMatch) {
+    const row = await db.prepare('SELECT url FROM links WHERE id = ?').bind(decodeURIComponent(imageMatch[1])).first();
+    const image = row && (await findOgImage(row.url));
+    if (!image) return new Response(null, { status: 404 });
+    return new Response(null, {
+      status: 302,
+      headers: { Location: image, 'Cache-Control': 'public, max-age=3600' },
+    });
   }
 
   const clickMatch = pathname.match(/^\/api\/links\/([^/]+)\/click$/);

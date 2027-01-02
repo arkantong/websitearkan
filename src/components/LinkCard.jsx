@@ -1,3 +1,4 @@
+import { PreviewImage } from './PreviewImage';
 import { LinkDetail } from './LinkDetail';
 import { useState } from 'react';
 import { ArrowUpRight, Check, Copy, Pin } from 'lucide-react';
@@ -31,7 +32,16 @@ export function LinkCard({ link, categoryName, onOpen, onCopy }) {
   };
 
   return (
-    <article className={`link-card ${link.pinned ? 'pinned' : ''}`}>
+    <article
+      className={`link-card ${link.pinned ? 'pinned' : ''}`}
+      onClickCapture={(e) => {
+        // Any click on the card opens the popup first. Buttons and the popup itself work as usual.
+        if (!e.currentTarget.contains(e.target) || e.target.closest('button')) return;
+        e.preventDefault();
+        e.stopPropagation();
+        setDetail(true);
+      }}
+    >
       {/* Visual Preview Header (PrettySites-inspired, shown in Grid view) */}
       <a
         href={link.url}
@@ -54,6 +64,7 @@ export function LinkCard({ link, categoryName, onOpen, onCopy }) {
           )}
         </div>
 
+        <PreviewImage link={link} className="preview-image" />
         <div className="preview-badge-group">
           <span className="preview-cat">{categoryName}</span>
           {link.pinned && (
@@ -101,8 +112,8 @@ export function LinkCard({ link, categoryName, onOpen, onCopy }) {
             <span>{displayDomain}</span>
             <ArrowUpRight size={12} style={{ opacity: 0.6, flexShrink: 0 }} />
           </div>
-          {(link.shortDescription || link.description) && (
-            <p className="link-description">{link.shortDescription || link.description}</p>
+          {link.shortDescription && (
+            <p className="link-description">{link.shortDescription}</p>
           )}
         </div>
       </a>
