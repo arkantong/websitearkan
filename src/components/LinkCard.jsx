@@ -37,7 +37,7 @@ export function LinkCard({ link, categoryName, onOpen, onCopy }) {
         rel="noopener noreferrer"
         className={`link-card-preview tint-${tintIndex}`}
         onClick={() => onOpen(link.id)}
-        aria-label={`Buka ${link.title}`}
+        aria-label={`Open ${link.title}`}
       >
         <div className="link-favicon" aria-hidden="true">
           {faviconUrl && !imgFailed ? (
@@ -55,7 +55,7 @@ export function LinkCard({ link, categoryName, onOpen, onCopy }) {
         <div className="preview-badge-group">
           <span className="preview-cat">{categoryName}</span>
           {link.pinned && (
-            <span className="pin-chip" title="Unggulan" aria-label="Unggulan">
+            <span className="pin-chip" title="Featured" aria-label="Featured">
               <Pin size={11} />
             </span>
           )}
@@ -106,13 +106,13 @@ export function LinkCard({ link, categoryName, onOpen, onCopy }) {
             type="button"
             className={`copy-pill-btn ${copied ? 'copied' : ''}`}
             onClick={handleCopyClick}
-            aria-label={`Salin URL ${link.title}`}
+            aria-label={`Copy URL of ${link.title}`}
           >
             {copied ? <Check size={12} /> : <Copy size={12} />}
-            <span>{copied ? 'Tersalin' : 'Salin'}</span>
+            <span>{copied ? 'Copied' : 'Copy'}</span>
           </button>
           {link.clicks > 0 && (
-            <span className="click-badge" title={`${link.clicks} kali dibuka`}>
+            <span className="click-badge" title={`${link.clicks} times opened`}>
               {link.clicks}×
             </span>
           )}
@@ -124,9 +124,9 @@ export function LinkCard({ link, categoryName, onOpen, onCopy }) {
           rel="noopener noreferrer"
           className="visit-link"
           onClick={() => onOpen(link.id)}
-          aria-label={`Kunjungi ${link.title}`}
+          aria-label={`Visit ${link.title}`}
         >
-          <span>Kunjungi</span>
+          <span>Visit</span>
           <ArrowUpRight size={13} />
         </a>
       </div>

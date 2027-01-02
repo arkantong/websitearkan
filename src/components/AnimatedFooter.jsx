@@ -23,7 +23,7 @@ export function AnimatedFooter({
   };
 
   return (
-    <footer className="site-footer" aria-label="Footer direktori">
+    <footer className="site-footer" aria-label="Directory footer">
       <div className="container">
         <div className="footer-top">
           <div>
@@ -40,13 +40,13 @@ export function AnimatedFooter({
               </span>
             </div>
             <p className="footer-brand-desc">
-              Ruang kurasi tautan pribadi yang dirancang terinspirasi dari
-              PrettySites, Navbar Gallery, Typewolf, CTA Gallery, dan Footer Design.
+              A personal curated link space, with design inspired by
+              PrettySites, Navbar Gallery, Typewolf, CTA Gallery, and Footer Design.
             </p>
           </div>
 
           <div>
-            <h3 className="footer-col-title">Kategori</h3>
+            <h3 className="footer-col-title">Categories</h3>
             <ul className="footer-col-list">
               <li>
                 <button
@@ -57,7 +57,7 @@ export function AnimatedFooter({
                     scrollToTop();
                   }}
                 >
-                  Semua Link
+                  All Links
                 </button>
               </li>
               {categories.slice(0, 5).map((cat) => (
@@ -78,7 +78,7 @@ export function AnimatedFooter({
           </div>
 
           <div>
-            <h3 className="footer-col-title">Navigasi</h3>
+            <h3 className="footer-col-title">Navigation</h3>
             <ul className="footer-col-list">
               <li>
                 <button
@@ -89,12 +89,12 @@ export function AnimatedFooter({
                     scrollToTop();
                   }}
                 >
-                  Link Unggulan
+                  Featured Links
                 </button>
               </li>
               <li>
                 <button type="button" className="footer-link" onClick={onToggleTheme}>
-                  Ganti ke {theme === 'light' ? 'Dark' : 'Light'} Mode
+                  Switch to {theme === 'light' ? 'Dark' : 'Light'} Mode
                 </button>
               </li>
               <li>
@@ -114,7 +114,7 @@ export function AnimatedFooter({
           </div>
 
           <div>
-            <h3 className="footer-col-title">Tautan</h3>
+            <h3 className="footer-col-title">Links</h3>
             <ul className="footer-col-list">
               {(profile.socials || []).map((soc) => (
                 <li key={soc.id}>
@@ -163,7 +163,7 @@ export function AnimatedFooter({
             © {year} {profile.name} Directory · Powered by Backend API
           </span>
           <button type="button" className="back-to-top" onClick={scrollToTop}>
-            <span>Kembali ke atas</span>
+            <span>Back to top</span>
             <ArrowUp size={13} />
           </button>
         </div>

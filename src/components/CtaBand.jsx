@@ -18,11 +18,11 @@ export function CtaBand({ totalLinks, totalCategories, onCopyShareUrl, onGoAdmin
             Direktori Publik · {totalLinks} tautan · {totalCategories} kategori
           </div>
           <h2 id="cta-heading" className="cta-title">
-            Simpan halaman ini, kembali saat butuh <em>referensi</em>.
+            Save this page and come back when you need a <em>reference</em>.
           </h2>
           <p className="cta-desc">
-            Semua tautan di sini dikurasi melalui panel admin pribadi agar tetap
-            rapi, relevan, dan selalu siap dibuka dari perangkat mana pun.
+            Every link here is curated in a private admin panel, so it stays
+            tidy, relevant, and ready to open from any device.
           </p>
         </div>
 
@@ -30,7 +30,7 @@ export function CtaBand({ totalLinks, totalCategories, onCopyShareUrl, onGoAdmin
           <div className="cta-public-actions">
             <button type="button" className="cta-submit-btn" onClick={handleCopy}>
               {copied ? <Check size={15} /> : <Copy size={15} />}
-              <span>{copied ? 'Tautan Tersalin' : 'Salin Tautan Direktori'}</span>
+              <span>{copied ? 'Link Copied' : 'Copy Directory Link'}</span>
             </button>
 
             <a
@@ -42,13 +42,13 @@ export function CtaBand({ totalLinks, totalCategories, onCopyShareUrl, onGoAdmin
               }}
             >
               <Lock size={14} />
-              <span>Masuk Admin</span>
+              <span>Admin Login</span>
               <ArrowRight size={14} />
             </a>
           </div>
 
           <div className="cta-secondary-row">
-            <span>Halaman publik bersifat read-only. Perubahan konten dikelola melalui panel admin.</span>
+            <span>The public page is read-only. Content is managed in the admin panel.</span>
           </div>
         </div>
       </div>

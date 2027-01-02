@@ -128,7 +128,7 @@ export default function App() {
       setDirectory(data);
       setDirError('');
     } catch {
-      setDirError('Tidak dapat terhubung ke server backend. Pastikan server API sedang berjalan.');
+      setDirError('Can’t reach the backend server. Make sure the API server is running.');
     } finally {
       setLoadingDir(false);
     }
@@ -272,18 +272,18 @@ export default function App() {
   const handleCopyLink = async (link) => {
     try {
       await navigator.clipboard.writeText(link.url);
-      showToast('Link disalin ke clipboard');
+      showToast('Link copied to clipboard');
     } catch {
-      showToast('Gagal menyalin link');
+      showToast('Couldn’t copy the link');
     }
   };
 
   const handleCopyShareUrl = async () => {
     try {
       await navigator.clipboard.writeText(window.location.origin);
-      showToast('Tautan direktori disalin');
+      showToast('Directory link copied');
     } catch {
-      showToast('Gagal menyalin tautan');
+      showToast('Couldn’t copy the link');
     }
   };
 
@@ -328,7 +328,7 @@ export default function App() {
               <span className="brand-index">INDEX</span>
             </a>
 
-            <nav className="nav-links" aria-label="Navigasi utama">
+            <nav className="nav-links" aria-label="Main navigation">
               <div className="nav-item">
                 <button
                   type="button"
@@ -339,13 +339,13 @@ export default function App() {
                   }
                   aria-expanded={openDropdown === 'categories'}
                 >
-                  <span>Kategori</span>
+                  <span>Categories</span>
                   <ChevronDown size={14} className="chevron" />
                 </button>
 
                 {openDropdown === 'categories' && (
                   <div className="dropdown-panel" role="menu">
-                    <div className="dropdown-label">Jelajahi Koleksi</div>
+                    <div className="dropdown-label">Browse collections</div>
                     <div className="dropdown-grid">
                       <button
                         type="button"
@@ -355,7 +355,7 @@ export default function App() {
                           setOpenDropdown(null);
                         }}
                       >
-                        <span>Semua Link</span>
+                        <span>All Links</span>
                         <span className="dropdown-count">{links.length}</span>
                       </button>
                       <button
@@ -368,7 +368,7 @@ export default function App() {
                       >
                         <span className="dropdown-item-left">
                           <Pin size={13} />
-                          <span>Unggulan</span>
+                          <span>Featured</span>
                         </span>
                         <span className="dropdown-count">{pinnedCount}</span>
                       </button>
@@ -399,7 +399,7 @@ export default function App() {
                 className="nav-trigger"
                 onClick={() => setActiveCategory('pinned')}
               >
-                Unggulan
+                Featured
               </button>
             </nav>
           </div>
@@ -411,17 +411,17 @@ export default function App() {
               id="directory-search"
               type="text"
               className="search-input"
-              placeholder="Cari link, domain, tag..."
+              placeholder="Search links, domains, tags..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              aria-label="Cari link di direktori"
+              aria-label="Search links in the directory"
             />
             {searchQuery ? (
               <button
                 type="button"
                 className="search-clear"
                 onClick={() => setSearchQuery('')}
-                aria-label="Hapus pencarian"
+                aria-label="Clear search"
               >
                 <X size={14} />
               </button>
@@ -431,14 +431,14 @@ export default function App() {
           </div>
 
           <div className="topbar-actions">
-            <div className="segmented desktop-only" role="group" aria-label="Ubah tata letak">
+            <div className="segmented desktop-only" role="group" aria-label="Change layout">
               <button
                 type="button"
                 id="view-grid-btn"
                 className={`segmented-btn ${viewMode === 'grid' ? 'active' : ''}`}
                 onClick={() => setViewMode('grid')}
-                title="Tampilan Grid"
-                aria-label="Tampilan Grid"
+                title="Grid view"
+                aria-label="Grid view"
                 aria-pressed={viewMode === 'grid'}
               >
                 <LayoutGrid size={14} />
@@ -448,8 +448,8 @@ export default function App() {
                 id="view-list-btn"
                 className={`segmented-btn ${viewMode === 'list' ? 'active' : ''}`}
                 onClick={() => setViewMode('list')}
-                title="Tampilan List"
-                aria-label="Tampilan List"
+                title="List view"
+                aria-label="List view"
                 aria-pressed={viewMode === 'list'}
               >
                 <List size={14} />
@@ -461,8 +461,8 @@ export default function App() {
               id="theme-toggle-btn"
               className="btn btn-secondary btn-icon"
               onClick={toggleTheme}
-              title={theme === 'light' ? 'Ganti ke Dark Mode' : 'Ganti ke Light Mode'}
-              aria-label={theme === 'light' ? 'Aktifkan mode gelap' : 'Aktifkan mode terang'}
+              title={theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
+              aria-label={theme === 'light' ? 'Turn on dark mode' : 'Turn on light mode'}
             >
               {theme === 'light' ? <Moon size={15} /> : <Sun size={15} />}
             </button>
@@ -485,7 +485,7 @@ export default function App() {
               id="mobile-menu-trigger"
               className="btn btn-secondary btn-icon mobile-menu-btn"
               onClick={() => setMobileMenuOpen(true)}
-              aria-label="Buka menu navigasi"
+              aria-label="Open navigation menu"
             >
               <Menu size={18} />
             </button>
@@ -500,7 +500,7 @@ export default function App() {
           onClick={() => setMobileMenuOpen(false)}
           role="dialog"
           aria-modal="true"
-          aria-label="Menu mobile"
+          aria-label="Mobile menu"
         >
           <div className="mobile-drawer" onClick={(e) => e.stopPropagation()}>
             <div className="mobile-drawer-header">
@@ -509,7 +509,7 @@ export default function App() {
                 type="button"
                 className="action-btn"
                 onClick={() => setMobileMenuOpen(false)}
-                aria-label="Tutup menu"
+                aria-label="Close menu"
               >
                 <X size={18} />
               </button>
@@ -520,14 +520,14 @@ export default function App() {
               <input
                 type="text"
                 className="search-input"
-                placeholder="Cari link..."
+                placeholder="Search links..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
             </div>
 
             <div className="mobile-drawer-section">
-              <div className="dropdown-label">Kategori</div>
+              <div className="dropdown-label">Categories</div>
               <button
                 type="button"
                 className={`dropdown-item ${activeCategory === 'all' ? 'active' : ''}`}
@@ -536,7 +536,7 @@ export default function App() {
                   setMobileMenuOpen(false);
                 }}
               >
-                <span>Semua Link</span>
+                <span>All Links</span>
                 <span className="dropdown-count">{links.length}</span>
               </button>
               <button
@@ -547,7 +547,7 @@ export default function App() {
                   setMobileMenuOpen(false);
                 }}
               >
-                <span>Unggulan</span>
+                <span>Featured</span>
                 <span className="dropdown-count">{pinnedCount}</span>
               </button>
               {categories.map((cat) => (
@@ -579,13 +579,13 @@ export default function App() {
               }}
             >
               <Lock size={14} />
-              <span>Masuk Panel Admin</span>
+              <span>Open Admin Panel</span>
             </a>
           </div>
         </div>
       )}
 
-      <section className="velorah-hero" aria-label="Profil direktori">
+      <section className="velorah-hero" aria-label="Directory profile">
         <video
           className="velorah-video"
           autoPlay
@@ -597,7 +597,7 @@ export default function App() {
         />
         <div className="velorah-content">
           <h1>
-            Temukan <em>alat, game, dan inspirasi</em> dalam satu tempat.
+            Find <em>tools, games, and inspiration</em> in one place.
           </h1>
           {profile.bio && <p>{profile.bio}</p>}
             {Array.isArray(profile.socials) && profile.socials.length > 0 && (
@@ -616,7 +616,7 @@ export default function App() {
                 ))}
               </div>
             )}
-          <a href="#direktori" className="liquid-glass">Mulai Jelajahi</a>
+          <a href="#direktori" className="liquid-glass">Start Exploring</a>
         </div>
       </section>
 
@@ -631,7 +631,7 @@ export default function App() {
         )}
 
         {/* Filter Bar */}
-        <nav className="filter-bar" aria-label="Filter kategori">
+        <nav className="filter-bar" aria-label="Category filter">
           <div className="category-pills">
             <button
               type="button"
@@ -639,7 +639,7 @@ export default function App() {
               className={`pill ${activeCategory === 'all' ? 'active' : ''}`}
               onClick={() => setActiveCategory('all')}
             >
-              <span>Semua</span>
+              <span>All</span>
               <span className="pill-count">{links.length}</span>
             </button>
 
@@ -650,7 +650,7 @@ export default function App() {
               onClick={() => setActiveCategory('pinned')}
             >
               <Pin size={12} />
-              <span>Unggulan</span>
+              <span>Featured</span>
               <span className="pill-count">{pinnedCount}</span>
             </button>
 
@@ -675,12 +675,12 @@ export default function App() {
             className="sort-select"
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
-            aria-label="Urutkan link"
+            aria-label="Sort links"
           >
-            <option value="manual">Urutan Kurasi</option>
-            <option value="newest">Terbaru</option>
-            <option value="popular">Sering Dibuka</option>
-            <option value="alpha">Nama A–Z</option>
+            <option value="manual">Curated order</option>
+            <option value="newest">Newest</option>
+            <option value="popular">Most opened</option>
+            <option value="alpha">Name A–Z</option>
           </select>
         </nav>
 
@@ -688,7 +688,7 @@ export default function App() {
         {loadingDir && links.length === 0 ? (
           <div className="empty-state">
             <p className="empty-desc" style={{ margin: 0 }}>
-              Memuat direktori...
+              Loading directory...
             </p>
           </div>
         ) : filteredLinks.length === 0 ? (
@@ -697,12 +697,12 @@ export default function App() {
               <Bookmark size={22} />
             </div>
             <h2 className="empty-title">
-              {searchQuery ? 'Tidak ada link yang cocok' : 'Belum ada link di kategori ini'}
+              {searchQuery ? 'No matching links' : 'No links in this category yet'}
             </h2>
             <p className="empty-desc">
               {searchQuery
-                ? `Coba kata kunci lain untuk pencarian "${searchQuery}".`
-                : 'Pemilik direktori dapat menambahkan link baru melalui panel admin.'}
+                ? `Try a different keyword for "${searchQuery}".`
+                : 'The directory owner can add new links in the admin panel.'}
             </p>
             {searchQuery && (
               <button
@@ -720,7 +720,7 @@ export default function App() {
               <section className="directory-section" aria-labelledby="pinned-heading">
                 <div className="section-header">
                   <h2 id="pinned-heading" className="section-title">
-                    Unggulan
+                    Featured
                   </h2>
                   <span className="section-count">{pinnedLinks.length} terpilih</span>
                 </div>
@@ -729,7 +729,7 @@ export default function App() {
                     <LinkCard
                       key={link.id}
                       link={link}
-                      categoryName={categoryMap[link.categoryId] || 'Umum'}
+                      categoryName={categoryMap[link.categoryId] || 'General'}
                       onOpen={handleOpenLink}
                       onCopy={handleCopyLink}
                     />
@@ -743,11 +743,11 @@ export default function App() {
                 <div className="section-header">
                   <h2 id="all-links-heading" className="section-title">
                     {showPinnedSection
-                      ? 'Semua Link'
+                      ? 'All Links'
                       : activeCategory === 'pinned'
-                      ? 'Unggulan'
+                      ? 'Featured'
                       : activeCategory === 'all'
-                      ? 'Hasil Pencarian'
+                      ? 'Search Results'
                       : categoryMap[activeCategory] || 'Koleksi'}
                   </h2>
                   <span className="section-count">{regularLinks.length} item</span>
@@ -757,7 +757,7 @@ export default function App() {
                     <LinkCard
                       key={link.id}
                       link={link}
-                      categoryName={categoryMap[link.categoryId] || 'Umum'}
+                      categoryName={categoryMap[link.categoryId] || 'General'}
                       onOpen={handleOpenLink}
                       onCopy={handleCopyLink}
                     />
